@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mây Closet – Cho thuê váy cưới, áo dài, vest, đầm dạ hội</title>
+  <meta name="description" content="Cho thuê váy cưới, áo dài, vest, đầm dạ hội, đồ kỷ yếu và cổ phục. Giá theo ngày, giặt hấp miễn phí, đặt lịch online." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header" id="top">
+    <div class="container header__inner">
+      <a href="#top" class="logo" data-shop="name">Mây Closet</a>
+      <nav class="nav" id="nav">
+        <a href="#bo-suu-tap">Bộ sưu tập</a>
+        <a href="#quy-trinh">Quy trình thuê</a>
+        <a href="#bang-gia">Chính sách</a>
+        <a href="#hoi-dap">Hỏi đáp</a>
+        <a href="#lien-he">Liên hệ</a>
+      </nav>
+      <button class="cart-btn" id="openCart" aria-label="Giỏ thuê">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Mở menu">☰</button>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="container hero__inner">
+      <div class="hero__text">
+        <p class="eyebrow">Cho thuê trang phục cao cấp</p>
+        <h1>Đẹp trọn khoảnh khắc,<br/><em>không cần mua cả tủ đồ</em></h1>
+        <p class="hero__sub">Váy cưới, áo dài, vest, đầm dạ hội và cổ phục — chọn online, thử tại shop, nhận đồ đã giặt hấp sạch sẽ.</p>
+        <div class="hero__cta">
+          <a href="#bo-suu-tap" class="btn btn--primary">Xem bộ sưu tập</a>
+          <a href="#lien-he" class="btn btn--ghost">Đặt lịch thử đồ</a>
+        </div>
+        <ul class="hero__stats">
+          <li><strong>500+</strong><span>mẫu trang phục</span></li>
+          <li><strong>3.000+</strong><span>khách đã thuê</span></li>
+          <li><strong>4.9★</strong><span>đánh giá</span></li>
+        </ul>
+      </div>
+      <div class="hero__visual" aria-hidden="true">
+        <div class="hero__card hero__card--1"></div>
+        <div class="hero__card hero__card--2"></div>
+        <div class="hero__card hero__card--3"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ƯU ĐIỂM ===== -->
+  <section class="features">
+    <div class="container features__grid">
+      <div class="feature"><span class="feature__icon">✦</span><h3>Giặt hấp miễn phí</h3><p>Mỗi bộ đồ được giặt khô, hấp phẳng và kiểm tra trước khi giao.</p></div>
+      <div class="feature"><span class="feature__icon">✂</span><h3>Chỉnh sửa vừa người</h3><p>Bóp eo, lên lai miễn phí với đơn thuê từ 2 ngày.</p></div>
+      <div class="feature"><span class="feature__icon">⇄</span><h3>Giao – nhận tận nơi</h3><p>Nội thành giao trong 2 giờ, miễn phí đơn từ 1 triệu.</p></div>
+      <div class="feature"><span class="feature__icon">✓</span><h3>Hoàn cọc nhanh</h3><p>Trả đồ đúng hẹn, hoàn cọc ngay trong ngày.</p></div>
+    </div>
+  </section>
+
+  <!-- ===== BỘ SƯU TẬP ===== -->
+  <section class="section" id="bo-suu-tap">
+    <div class="container">
+      <div class="section__head">
+        <p class="eyebrow">Bộ sưu tập</p>
+        <h2>Chọn trang phục cho dịp của bạn</h2>
+      </div>
+
+      <div class="toolbar">
+        <div class="filters" id="filters"></div>
+        <div class="toolbar__right">
+          <input type="search" id="search" placeholder="Tìm mẫu đồ..." />
+          <select id="sort">
+            <option value="default">Sắp xếp</option>
+            <option value="price-asc">Giá thấp → cao</option>
+            <option value="price-desc">Giá cao → thấp</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid" id="productGrid"></div>
+      <p class="empty" id="emptyMsg" hidden>Không tìm thấy mẫu phù hợp. Anh/chị thử từ khóa khác nhé.</p>
+    </div>
+  </section>
+
+  <!-- ===== QUY TRÌNH ===== -->
+  <section class="section section--soft" id="quy-trinh">
+    <div class="container">
+      <div class="section__head">
+        <p class="eyebrow">Quy trình</p>
+        <h2>Thuê đồ chỉ với 4 bước</h2>
+      </div>
+      <ol class="steps">
+        <li><span>01</span><h3>Chọn mẫu</h3><p>Xem bộ sưu tập online, chọn size và ngày thuê.</p></li>
+        <li><span>02</span><h3>Gửi yêu cầu</h3><p>Shop xác nhận qua Zalo/điện thoại trong 15 phút.</p></li>
+        <li><span>03</span><h3>Đặt cọc & nhận đồ</h3><p>Nhận tại shop hoặc giao tận nơi, thử và chỉnh sửa.</p></li>
+        <li><span>04</span><h3>Trả đồ</h3><p>Trả đúng hẹn, không cần giặt — shop hoàn cọc ngay.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== CHÍNH SÁCH ===== -->
+  <section class="section" id="bang-gia">
+    <div class="container">
+      <div class="section__head">
+        <p class="eyebrow">Chính sách</p>
+        <h2>Minh bạch giá thuê & tiền cọc</h2>
+      </div>
+      <div class="policy">
+        <div class="policy__card">
+          <h3>Giá thuê</h3>
+          <ul>
+            <li>Tính theo ngày, từ lúc nhận đến lúc trả đồ.</li>
+            <li id="discountText">Từ ngày thứ 4 trở đi giảm 30% giá thuê.</li>
+            <li>Đã bao gồm giặt hấp và phụ kiện đi kèm.</li>
+          </ul>
+        </div>
+        <div class="policy__card">
+          <h3>Tiền cọc</h3>
+          <ul>
+            <li>Cọc bằng tiền mặt/chuyển khoản hoặc CCCD + một phần tiền.</li>
+            <li>Hoàn 100% khi đồ trả đúng hẹn, không hư hỏng.</li>
+            <li>Trả trễ tính thêm 1 ngày thuê cho mỗi ngày trễ.</li>
+          </ul>
+        </div>
+        <div class="policy__card">
+          <h3>Hư hỏng – Đổi lịch</h3>
+          <ul>
+            <li>Vết bẩn thông thường: miễn phí.</li>
+            <li>Rách, cháy, mất phụ kiện: trừ cọc theo mức sửa chữa.</li>
+            <li>Đổi ngày miễn phí nếu báo trước 48 giờ.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ĐÁNH GIÁ ===== -->
+  <section class="section section--soft">
+    <div class="container">
+      <div class="section__head">
+        <p class="eyebrow">Khách hàng nói gì</p>
+        <h2>Đánh giá từ khách đã thuê</h2>
+      </div>
+      <!-- Thay bằng đánh giá thật của khách -->
+      <div class="reviews">
+        <blockquote><p>“Đánh giá thật của khách hàng sẽ hiển thị ở đây.”</p><cite>— Tên khách hàng</cite></blockquote>
+        <blockquote><p>“Đánh giá thật của khách hàng sẽ hiển thị ở đây.”</p><cite>— Tên khách hàng</cite></blockquote>
+        <blockquote><p>“Đánh giá thật của khách hàng sẽ hiển thị ở đây.”</p><cite>— Tên khách hàng</cite></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HỎI ĐÁP ===== -->
+  <section class="section" id="hoi-dap">
+    <div class="container container--narrow">
+      <div class="section__head">
+        <p class="eyebrow">Hỏi đáp</p>
+        <h2>Câu hỏi thường gặp</h2>
+      </div>
+      <div class="faq">
+        <details><summary>Tôi có được thử đồ trước khi thuê không?</summary><p>Có. Anh/chị đặt lịch thử tại shop, mỗi lần thử tối đa 5 mẫu, hoàn toàn miễn phí.</p></details>
+        <details><summary>Nên đặt trước bao lâu?</summary><p>Váy cưới và vest nên đặt trước 2–4 tuần. Áo dài, đầm tiệc có thể đặt trước 2–3 ngày. Mùa cưới (tháng 9 – tháng 1) nên đặt sớm hơn.</p></details>
+        <details><summary>Tôi ở tỉnh khác có thuê được không?</summary><p>Được. Shop gửi đồ qua đơn vị vận chuyển, anh/chị chịu phí ship 2 chiều. Thời gian vận chuyển không tính vào ngày thuê.</p></details>
+        <details><summary>Có cần giặt đồ trước khi trả không?</summary><p>Không cần. Shop tự giặt hấp chuyên dụng, anh/chị chỉ cần gấp gọn và trả đúng hẹn.</p></details>
+        <details><summary>Thuê số lượng lớn (kỷ yếu, sự kiện) có ưu đãi không?</summary><p>Có. Từ 10 bộ giảm 10%, từ 30 bộ giảm 20%. Liên hệ để nhận báo giá chi tiết.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LIÊN HỆ ===== -->
+  <section class="section section--dark" id="lien-he">
+    <div class="container contact">
+      <div class="contact__info">
+        <p class="eyebrow eyebrow--light">Liên hệ</p>
+        <h2>Đặt lịch thử đồ</h2>
+        <p>Để lại thông tin, shop sẽ gọi lại tư vấn trong 15 phút (giờ mở cửa).</p>
+        <ul class="contact__list">
+          <li><strong>Hotline:</strong> <a data-shop="phone" href="#">—</a></li>
+          <li><strong>Địa chỉ:</strong> <span data-shop="address">—</span></li>
+          <li><strong>Giờ mở cửa:</strong> <span data-shop="openHours">—</span></li>
+          <li><strong>Email:</strong> <span data-shop="email">—</span></li>
+        </ul>
+      </div>
+      <form class="contact__form" id="contactForm">
+        <label>Họ tên<input name="name" required /></label>
+        <label>Số điện thoại<input name="phone" type="tel" required pattern="[0-9 +]{9,15}" /></label>
+        <label>Ngày muốn thử đồ<input name="date" type="date" required /></label>
+        <label>Dịp sử dụng
+          <select name="occasion">
+            <option>Đám cưới</option><option>Ăn hỏi</option><option>Tiệc / Gala</option>
+            <option>Kỷ yếu / Tốt nghiệp</option><option>Chụp ảnh</option><option>Khác</option>
+          </select>
+        </label>
+        <label class="full">Ghi chú<textarea name="note" rows="3" placeholder="Mẫu đồ quan tâm, số đo, số lượng..."></textarea></label>
+        <button class="btn btn--primary full" type="submit">Gửi yêu cầu</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>© <span id="year"></span> <span data-shop="name">Mây Closet</span>. Cho thuê trang phục.</span>
+      <a href="#top">Lên đầu trang ↑</a>
+    </div>
+  </footer>
+
+  <!-- Nút liên hệ nhanh -->
+  <a class="float-zalo" id="floatZalo" href="#" target="_blank" rel="noopener">Zalo</a>
+
+  <!-- ===== MODAL SẢN PHẨM ===== -->
+  <div class="modal" id="productModal" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="pmName">
+      <button class="modal__close" data-close aria-label="Đóng">×</button>
+      <div class="pm">
+        <div class="pm__img" id="pmImg"></div>
+        <div class="pm__body">
+          <p class="pm__cat" id="pmCat"></p>
+          <h3 id="pmName"></h3>
+          <p class="pm__price"><strong id="pmPrice"></strong> / ngày · Cọc <span id="pmDeposit"></span></p>
+          <p class="pm__desc" id="pmDesc"></p>
+
+          <div class="field"><span>Size</span><div class="chips" id="pmSizes"></div></div>
+          <div class="field"><span>Màu</span><div class="chips" id="pmColors"></div></div>
+          <div class="field field--dates">
+            <label>Ngày nhận<input type="date" id="pmFrom" /></label>
+            <label>Ngày trả<input type="date" id="pmTo" /></label>
+          </div>
+          <div class="pm__summary" id="pmSummary"></div>
+          <p class="pm__error" id="pmError"></p>
+          <button class="btn btn--primary btn--block" id="pmAdd">Thêm vào giỏ thuê</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== GIỎ THUÊ ===== -->
+  <aside class="drawer" id="cartDrawer" hidden>
+    <div class="modal__backdrop" data-close-cart></div>
+    <div class="drawer__panel">
+      <div class="drawer__head">
+        <h3>Giỏ thuê của bạn</h3>
+        <button class="modal__close" data-close-cart aria-label="Đóng">×</button>
+      </div>
+      <div class="drawer__items" id="cartItems"></div>
+      <div class="drawer__foot" id="cartFoot">
+        <div class="row"><span>Tiền thuê</span><strong id="cartRent">0đ</strong></div>
+        <div class="row"><span>Tiền cọc (hoàn lại)</span><strong id="cartDeposit">0đ</strong></div>
+        <div class="row row--total"><span>Tổng thanh toán khi nhận đồ</span><strong id="cartTotal">0đ</strong></div>
+        <form id="checkoutForm" class="checkout">
+          <input name="name" placeholder="Họ tên" required />
+          <input name="phone" type="tel" placeholder="Số điện thoại" required pattern="[0-9 +]{9,15}" />
+          <select name="delivery">
+            <option value="shop">Nhận tại shop</option>
+            <option value="ship">Giao tận nơi</option>
+          </select>
+          <input name="address" placeholder="Địa chỉ giao (nếu giao tận nơi)" />
+          <button class="btn btn--primary btn--block" type="submit">Gửi yêu cầu đặt thuê</button>
+        </form>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Thông báo -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Hộp xác nhận đơn -->
+  <div class="modal" id="doneModal" hidden>
+    <div class="modal__backdrop" data-close-done></div>
+    <div class="modal__box modal__box--sm">
+      <button class="modal__close" data-close-done aria-label="Đóng">×</button>
+      <h3>Đã ghi nhận yêu cầu!</h3>
+      <p>Shop sẽ liên hệ xác nhận sớm. Để được xử lý nhanh hơn, anh/chị gửi nội dung dưới đây qua Zalo:</p>
+      <textarea id="doneText" rows="9" readonly></textarea>
+      <div class="done__actions">
+        <button class="btn btn--ghost" id="copyDone">Sao chép</button>
+        <a class="btn btn--primary" id="sendZalo" target="_blank" rel="noopener">Mở Zalo</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
