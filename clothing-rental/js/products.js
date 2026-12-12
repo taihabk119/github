@@ -8,12 +8,12 @@
    ========================================================= */
 
 const SHOP = {
-  name: "Mây Closet",
+  name: "Thư Xinh",
   slogan: "Thuê đồ đẹp – Tỏa sáng mọi dịp",
   phone: "0900 000 000",
   zalo: "0900000000",            // số Zalo, viết liền
-  messenger: "",                  // username fanpage, ví dụ "maycloset" → m.me/maycloset
-  email: "lienhe@maycloset.vn",
+  messenger: "",                  // username fanpage, ví dụ "thuxinh" → m.me/thuxinh
+  email: "lienhe@thuxinh.vn",
   address: "123 Đường ABC, Quận 1, TP. Hồ Chí Minh",
   openHours: "8:30 – 21:00 hằng ngày",
   minDays: 1,

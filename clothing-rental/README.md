@@ -1,4 +1,4 @@
-# Website cho thuê trang phục – Mây Closet (bản mẫu)
+# Website cho thuê trang phục – Thư Xinh (bản mẫu)
 
 Web tĩnh (HTML/CSS/JS), không cần server. Mở `index.html` là chạy.
 
