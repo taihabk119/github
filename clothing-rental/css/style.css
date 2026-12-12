@@ -60,10 +60,10 @@ h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); }
 .hero__stats strong { display: block; font-family: var(--serif); font-size: 1.6rem; color: var(--brand); }
 .hero__stats span { font-size: .85rem; color: var(--muted); }
 .hero__visual { position: relative; height: 460px; }
-.hero__card { position: absolute; border-radius: 200px 200px 18px 18px; box-shadow: var(--shadow); }
-.hero__card--1 { width: 54%; height: 88%; left: 4%; top: 4%; background: linear-gradient(160deg, #efe2d6, #d8bfae); }
-.hero__card--2 { width: 44%; height: 66%; right: 2%; top: 0; background: linear-gradient(160deg, #c98f7d, #9c5b4a); }
-.hero__card--3 { width: 36%; height: 42%; right: 12%; bottom: 0; background: linear-gradient(160deg, #e8d3a8, #c9a26b); border-radius: 18px; }
+.hero__card { position: absolute; border-radius: 200px 200px 18px 18px; box-shadow: var(--shadow); background-size: cover; background-repeat: no-repeat; }
+.hero__card--1 { width: 54%; height: 88%; left: 4%; top: 4%; background-color: #d8bfae; background-image: url("../images/ao-dai-do.jpg"); background-position: center 30%; }
+.hero__card--2 { width: 44%; height: 66%; right: 2%; top: 0; background-color: #c98f7d; background-image: url("../images/ao-dai-hong.jpg"); background-position: center 25%; z-index: 1; }
+.hero__card--3 { width: 36%; height: 42%; right: 12%; bottom: 0; background-color: #c9a26b; background-image: url("../images/suon-xam-xanh.jpg"); background-position: center 22%; border-radius: 18px; z-index: 2; border: 4px solid var(--bg); }
 
 /* Features */
 .features { padding: 2rem 0 1rem; }
@@ -221,7 +221,7 @@ h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); }
   .filters { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: .3rem; }
   .filter { white-space: nowrap; }
   .hero { padding-top: 2.5rem; }
-  .hero__visual { display: none; }
+  .hero__visual { height: 380px; }
   .section { padding: 3.5rem 0; }
 }
 @media (max-width: 520px) {
