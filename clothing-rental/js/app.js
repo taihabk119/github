@@ -5,7 +5,24 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const money = (n) => n.toLocaleString("vi-VN") + "đ";
   const DAY = 86400000;
-  const CART_KEY = "rental_cart_v1";
+  const CART_KEY = "rental_cart_v2";
+
+  // Danh mục cố định — nếu đổi ở đây thì đổi cả trong admin/config.yml
+  const CATEGORIES = [
+    { id: "all",      name: "Tất cả" },
+    { id: "vay-cuoi", name: "Váy cưới" },
+    { id: "ao-dai",   name: "Áo dài" },
+    { id: "dam-tiec", name: "Đầm dạ hội" },
+    { id: "vest",     name: "Vest nam" },
+    { id: "ky-yeu",   name: "Kỷ yếu – Sự kiện" },
+    { id: "co-trang", name: "Cổ trang – Chụp ảnh" },
+  ];
+  let SHOP = {};
+  let PRODUCTS = [];
+
+  const slug = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/gi, "d")
+    .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const toList = (v) => (Array.isArray(v) ? v : String(v || "").split(",")).map((x) => String(x).trim()).filter(Boolean);
 
   const catName = (id) => (CATEGORIES.find((c) => c.id === id) || {}).name || "";
   const toISO = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
@@ -18,7 +35,7 @@
     return Math.max(1, d);
   }
   function rentalCost(pricePerDay, days) {
-    const { fromDay, percent } = SHOP.longRentDiscount;
+    const fromDay = SHOP.discountFromDay, percent = SHOP.discountPercent;
     const full = Math.min(days, fromDay - 1);
     const discounted = Math.max(0, days - full);
     return Math.round(pricePerDay * full + pricePerDay * discounted * (1 - percent / 100));
@@ -28,7 +45,7 @@
   function applyImage(el, p) {
     el.className = el.className.replace(/\bph(--[\w-]+)?\b/g, "").trim();
     if (p.image) {
-      el.style.backgroundImage = `url("${p.image}")`;
+      el.style.backgroundImage = `url("${encodeURI(p.image).replace(/["()]/g, "")}")`;
       el.textContent = "";
     } else {
       el.style.backgroundImage = "";
@@ -41,13 +58,13 @@
   function fillShop() {
     $$("[data-shop]").forEach((el) => {
       const key = el.dataset.shop;
-      el.textContent = SHOP[key];
+      el.textContent = SHOP[key] || "";
       if (key === "phone") el.href = "tel:" + SHOP.phone.replace(/\s/g, "");
     });
     $("#floatZalo").href = "https://zalo.me/" + SHOP.zalo;
     $("#sendZalo").href = "https://zalo.me/" + SHOP.zalo;
     $("#year").textContent = new Date().getFullYear();
-    const { fromDay, percent } = SHOP.longRentDiscount;
+    const fromDay = SHOP.discountFromDay, percent = SHOP.discountPercent;
     $("#discountText").textContent = `Từ ngày thứ ${fromDay} trở đi giảm ${percent}% giá thuê.`;
   }
 
@@ -72,7 +89,7 @@
     grid.innerHTML = list
       .map(
         (p) => `
-      <article class="card" data-id="${p.id}" tabindex="0">
+      <article class="card" data-id="${esc(p.id)}" tabindex="0">
         <div class="card__img">${p.tag ? `<span class="card__tag">${esc(p.tag)}</span>` : ""}</div>
         <div class="card__body">
           <span class="card__cat">${esc(catName(p.category))}</span>
@@ -85,7 +102,7 @@
 
     // Gắn ảnh (giữ lại nhãn tag)
     $$(".card", grid).forEach((card) => {
-      const p = PRODUCTS.find((x) => x.id === +card.dataset.id);
+      const p = PRODUCTS.find((x) => x.id === card.dataset.id);
       const img = $(".card__img", card);
       const tag = $(".card__tag", img);
       applyImage(img, p);
@@ -208,7 +225,7 @@
       .map(
         (l) => `
       <div class="ci">
-        <div class="ci__img" data-pid="${l.p.id}"></div>
+        <div class="ci__img" data-pid="${esc(l.p.id)}"></div>
         <div>
           <div class="ci__name">${esc(l.p.name)}</div>
           <div class="ci__meta">Size ${esc(l.size)} · ${esc(l.color)}</div>
@@ -219,7 +236,7 @@
       </div>`
       )
       .join("");
-    $$(".ci__img", box).forEach((el) => applyImage(el, PRODUCTS.find((p) => p.id === +el.dataset.pid)));
+    $$(".ci__img", box).forEach((el) => applyImage(el, PRODUCTS.find((p) => p.id === el.dataset.pid)));
     $$(".ci__img", box).forEach((el) => el.classList.add("ci__img"));
 
     const rent = lines.reduce((s, l) => s + l.rent, 0);
@@ -307,11 +324,11 @@
 
     $("#productGrid").addEventListener("click", (e) => {
       const c = e.target.closest(".card");
-      if (c) openProduct(+c.dataset.id);
+      if (c) openProduct(c.dataset.id);
     });
     $("#productGrid").addEventListener("keydown", (e) => {
       const c = e.target.closest(".card");
-      if (c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openProduct(+c.dataset.id); }
+      if (c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openProduct(c.dataset.id); }
     });
 
     $("#pmFrom").addEventListener("change", () => { syncToMin(); updateSummary(); });
@@ -350,9 +367,46 @@
     });
   }
 
-  fillShop();
-  renderFilters();
-  renderProducts();
-  renderCart();
+  /* ---------- Tải dữ liệu (sửa qua trang /admin) ---------- */
+  async function init() {
+    try {
+      const [shop, data] = await Promise.all([
+        fetch("data/shop.json", { cache: "no-cache" }).then((r) => r.json()),
+        fetch("data/products.json", { cache: "no-cache" }).then((r) => r.json()),
+      ]);
+      SHOP = shop;
+      const seen = {};
+      PRODUCTS = (data.products || [])
+        .filter((p) => p && p.name && p.available !== false)
+        .map((p) => {
+          let id = slug(p.name) || "sp";
+          seen[id] = (seen[id] || 0) + 1;
+          if (seen[id] > 1) id += "-" + seen[id];
+          const sizes = toList(p.sizes), colors = toList(p.colors);
+          return {
+            ...p, id,
+            pricePerDay: +p.pricePerDay || 0,
+            deposit: +p.deposit || 0,
+            sizes: sizes.length ? sizes : ["Freesize"],
+            colors: colors.length ? colors : ["Như hình"],
+            tag: p.tag || "", image: p.image || "", desc: p.desc || "",
+          };
+        });
+    } catch (err) {
+      console.error(err);
+      $("#emptyMsg").textContent = "Không tải được danh sách trang phục. Vui lòng tải lại trang.";
+    }
+    SHOP.minDays = +SHOP.minDays || 1;
+    SHOP.maxDays = +SHOP.maxDays || 14;
+    SHOP.discountFromDay = +SHOP.discountFromDay || 4;
+    SHOP.discountPercent = +SHOP.discountPercent || 0;
+    SHOP.zalo = String(SHOP.zalo || "").replace(/\D/g, "");
+    fillShop();
+    renderFilters();
+    renderProducts();
+    renderCart();
+  }
+
   bind();
+  init();
 })();

@@ -1,0 +1,231 @@
+{
+  "products": [
+    {
+      "name": "Váy cưới đuôi cá ren Pháp",
+      "category": "vay-cuoi",
+      "pricePerDay": 1500000,
+      "deposit": 5000000,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "Trắng ngà"
+      ],
+      "tag": "Bán chạy",
+      "image": "",
+      "desc": "Ren Pháp đính pha lê thủ công, dáng đuôi cá tôn đường cong. Phù hợp lễ cưới, chụp pre-wedding.",
+      "available": true
+    },
+    {
+      "name": "Váy cưới công chúa xòe",
+      "category": "vay-cuoi",
+      "pricePerDay": 1200000,
+      "deposit": 4000000,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "Trắng"
+      ],
+      "tag": "",
+      "image": "",
+      "desc": "Chân váy xòe nhiều tầng voan, cúp ngực ôm. Kèm voan cài tóc.",
+      "available": true
+    },
+    {
+      "name": "Áo dài cưới đỏ thêu phượng",
+      "category": "ao-dai",
+      "pricePerDay": 500000,
+      "deposit": 1500000,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "Đỏ"
+      ],
+      "tag": "Mới",
+      "image": "",
+      "desc": "Gấm đỏ thêu phượng vàng, kèm khăn đóng. Dùng cho lễ ăn hỏi, vu quy.",
+      "available": true
+    },
+    {
+      "name": "Áo dài lụa trơn pastel",
+      "category": "ao-dai",
+      "pricePerDay": 200000,
+      "deposit": 500000,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "Hồng",
+        "Xanh ngọc",
+        "Kem"
+      ],
+      "tag": "",
+      "image": "",
+      "desc": "Lụa mềm, nhẹ, lên ảnh trong trẻo. Hợp chụp Tết, kỷ yếu, sự kiện.",
+      "available": true
+    },
+    {
+      "name": "Đầm dạ hội đính sequin",
+      "category": "dam-tiec",
+      "pricePerDay": 600000,
+      "deposit": 2000000,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "Bạc",
+        "Đen"
+      ],
+      "tag": "Hot",
+      "image": "",
+      "desc": "Sequin lấp lánh dưới đèn, xẻ tà nhẹ. Dành cho gala, tiệc cuối năm.",
+      "available": true
+    },
+    {
+      "name": "Đầm satin trễ vai",
+      "category": "dam-tiec",
+      "pricePerDay": 400000,
+      "deposit": 1200000,
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "Đỏ rượu",
+        "Xanh navy"
+      ],
+      "tag": "",
+      "image": "",
+      "desc": "Satin bóng mềm, trễ vai thanh lịch. Đi tiệc cưới, sinh nhật.",
+      "available": true
+    },
+    {
+      "name": "Vest nam slim-fit 3 món",
+      "category": "vest",
+      "pricePerDay": 450000,
+      "deposit": 1500000,
+      "sizes": [
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [
+        "Đen",
+        "Xanh than",
+        "Xám"
+      ],
+      "tag": "Bán chạy",
+      "image": "",
+      "desc": "Áo vest, gile, quần âu. Kèm cà vạt hoặc nơ tùy chọn.",
+      "available": true
+    },
+    {
+      "name": "Vest chú rể trắng",
+      "category": "vest",
+      "pricePerDay": 550000,
+      "deposit": 2000000,
+      "sizes": [
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "Trắng"
+      ],
+      "tag": "",
+      "image": "",
+      "desc": "Vest trắng ve bóng, phối cùng váy cưới. Kèm nơ và cài áo.",
+      "available": true
+    },
+    {
+      "name": "Áo cử nhân + mũ tốt nghiệp",
+      "category": "ky-yeu",
+      "pricePerDay": 80000,
+      "deposit": 200000,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "Đen",
+        "Xanh"
+      ],
+      "tag": "",
+      "image": "",
+      "desc": "Bộ đầy đủ áo, mũ, dây tua. Giảm giá khi thuê theo lớp.",
+      "available": true
+    },
+    {
+      "name": "Đồng phục kỷ yếu nữ sinh",
+      "category": "ky-yeu",
+      "pricePerDay": 60000,
+      "deposit": 150000,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "Trắng – Xanh"
+      ],
+      "tag": "",
+      "image": "",
+      "desc": "Áo sơ mi, chân váy xếp ly, nơ. Đặt số lượng lớn có ưu đãi.",
+      "available": true
+    },
+    {
+      "name": "Nhật Bình cung đình Huế",
+      "category": "co-trang",
+      "pricePerDay": 350000,
+      "deposit": 1000000,
+      "sizes": [
+        "Freesize"
+      ],
+      "colors": [
+        "Vàng",
+        "Xanh lam"
+      ],
+      "tag": "Mới",
+      "image": "",
+      "desc": "Phục dựng trang phục cung đình, kèm mấn. Chụp ảnh cổ phục, lễ hội.",
+      "available": true
+    },
+    {
+      "name": "Hanbok truyền thống",
+      "category": "co-trang",
+      "pricePerDay": 250000,
+      "deposit": 800000,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "Hồng – Trắng"
+      ],
+      "tag": "",
+      "image": "",
+      "desc": "Hanbok voan xòe, phù hợp chụp ảnh concept, du lịch.",
+      "available": true
+    }
+  ]
+}

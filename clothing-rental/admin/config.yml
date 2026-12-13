@@ -1,0 +1,78 @@
+# Cấu hình trang quản trị (Decap CMS) cho web Thư Xinh
+# Đăng nhập bằng tài khoản GitHub có quyền ghi vào repo bên dưới.
+backend:
+  name: github
+  repo: taihabk119/github      # repo chứa web
+  branch: main                # nhánh Netlify dùng để chạy web
+  base_url: https://api.netlify.com
+
+locale: vi
+site_url: /
+display_url: /
+logo_url: ""
+
+# Ảnh chủ shop tải lên sẽ lưu ở đây
+media_folder: clothing-rental/images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: catalog
+    label: "Trang phục"
+    editor: { preview: false }
+    files:
+      - name: products
+        label: "Danh sách trang phục"
+        file: clothing-rental/data/products.json
+        fields:
+          - name: products
+            label: "Trang phục"
+            label_singular: "trang phục"
+            widget: list
+            summary: "{{fields.name}} — {{fields.pricePerDay}}đ/ngày"
+            add_to_top: true
+            collapsed: true
+            fields:
+              - { name: name, label: "Tên mẫu", widget: string }
+              - name: category
+                label: "Danh mục"
+                widget: select
+                options:
+                  - { label: "Váy cưới", value: "vay-cuoi" }
+                  - { label: "Áo dài", value: "ao-dai" }
+                  - { label: "Đầm dạ hội", value: "dam-tiec" }
+                  - { label: "Vest nam", value: "vest" }
+                  - { label: "Kỷ yếu – Sự kiện", value: "ky-yeu" }
+                  - { label: "Cổ trang – Chụp ảnh", value: "co-trang" }
+              - { name: pricePerDay, label: "Giá thuê 1 ngày (đồng)", widget: number, value_type: int, min: 0, hint: "Chỉ ghi số, ví dụ 350000" }
+              - { name: deposit, label: "Tiền cọc (đồng)", widget: number, value_type: int, min: 0, hint: "Chỉ ghi số, ví dụ 1000000" }
+              - { name: image, label: "Ảnh", widget: image, required: false, hint: "Nên dùng ảnh dọc (tỉ lệ 3:4)" }
+              - { name: sizes, label: "Size", widget: list, hint: "Cách nhau bằng dấu phẩy, ví dụ: S, M, L" }
+              - { name: colors, label: "Màu", widget: list, hint: "Cách nhau bằng dấu phẩy, ví dụ: Đỏ, Hồng" }
+              - name: tag
+                label: "Nhãn nổi bật"
+                widget: select
+                required: false
+                options: ["Mới", "Bán chạy", "Hot", "Giảm giá"]
+              - { name: desc, label: "Mô tả", widget: text, required: false }
+              - { name: available, label: "Đang cho thuê (tắt để ẩn mẫu khỏi web)", widget: boolean, default: true }
+
+  - name: settings
+    label: "Thông tin shop"
+    editor: { preview: false }
+    files:
+      - name: shop
+        label: "Thông tin & chính sách"
+        file: clothing-rental/data/shop.json
+        fields:
+          - { name: name, label: "Tên shop", widget: string }
+          - { name: slogan, label: "Khẩu hiệu", widget: string, required: false }
+          - { name: phone, label: "Hotline", widget: string }
+          - { name: zalo, label: "Số Zalo", widget: string, hint: "Viết liền, ví dụ 0901234567" }
+          - { name: messenger, label: "Tên fanpage (m.me/...)", widget: string, required: false }
+          - { name: email, label: "Email", widget: string, required: false }
+          - { name: address, label: "Địa chỉ", widget: string }
+          - { name: openHours, label: "Giờ mở cửa", widget: string }
+          - { name: minDays, label: "Số ngày thuê tối thiểu", widget: number, value_type: int, min: 1 }
+          - { name: maxDays, label: "Số ngày thuê tối đa", widget: number, value_type: int, min: 1 }
+          - { name: discountFromDay, label: "Giảm giá từ ngày thứ", widget: number, value_type: int, min: 2 }
+          - { name: discountPercent, label: "Mức giảm (%)", widget: number, value_type: int, min: 0, max: 90 }

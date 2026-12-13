@@ -1,0 +1,4 @@
+# Netlify: chạy web trong thư mục clothing-rental
+[build]
+  base = "clothing-rental"
+  publish = "."
