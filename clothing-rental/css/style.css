@@ -100,6 +100,8 @@ h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); }
 .card__name { font-size: 1rem; font-weight: 600; }
 .card__price { margin-top: auto; padding-top: .4rem; color: var(--brand); font-weight: 700; }
 .card__price small { color: var(--muted); font-weight: 400; }
+.more { text-align: center; margin-top: 2rem; display: grid; gap: .8rem; justify-items: center; }
+.more__count { color: var(--muted); font-size: .88rem; }
 .empty { text-align: center; color: var(--muted); padding: 2rem 0; }
 
 /* Placeholder image (khi chưa có ảnh) */

@@ -42,10 +42,28 @@
   }
 
   /* ---------- Ảnh / khung màu thay ảnh ---------- */
-  function applyImage(el, p) {
+  // Ảnh chỉ tải khi sắp cuộn tới (đỡ nặng khi có nhiều mẫu)
+  const lazyObs = "IntersectionObserver" in window
+    ? new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          if (!en.isIntersecting) return;
+          en.target.style.backgroundImage = en.target.dataset.bg;
+          lazyObs.unobserve(en.target);
+        });
+      }, { rootMargin: "400px 0px" })
+    : null;
+
+  function applyImage(el, p, lazy) {
     el.className = el.className.replace(/\bph(--[\w-]+)?\b/g, "").trim();
     if (p.image) {
-      el.style.backgroundImage = `url("${encodeURI(p.image).replace(/["()]/g, "")}")`;
+      const bg = `url("${encodeURI(p.image).replace(/["()]/g, "")}")`;
+      if (lazy && lazyObs) {
+        el.style.backgroundImage = "";
+        el.dataset.bg = bg;
+        lazyObs.observe(el);
+      } else {
+        el.style.backgroundImage = bg;
+      }
       el.textContent = "";
     } else {
       el.style.backgroundImage = "";
@@ -69,7 +87,8 @@
   }
 
   /* ---------- Danh sách sản phẩm ---------- */
-  const state = { cat: "all", q: "", sort: "default" };
+  const PAGE = 16; // số mẫu hiện mỗi lần
+  const state = { cat: "all", q: "", sort: "default", limit: PAGE };
 
   function renderFilters() {
     $("#filters").innerHTML = CATEGORIES.map(
@@ -84,6 +103,9 @@
     );
     if (state.sort === "price-asc") list = [...list].sort((a, b) => a.pricePerDay - b.pricePerDay);
     if (state.sort === "price-desc") list = [...list].sort((a, b) => b.pricePerDay - a.pricePerDay);
+
+    const total = list.length;
+    list = list.slice(0, state.limit);
 
     const grid = $("#productGrid");
     grid.innerHTML = list
@@ -105,12 +127,17 @@
       const p = PRODUCTS.find((x) => x.id === card.dataset.id);
       const img = $(".card__img", card);
       const tag = $(".card__tag", img);
-      applyImage(img, p);
+      applyImage(img, p, true);
       img.classList.add("card__img");
       if (tag) img.prepend(tag);
     });
 
-    $("#emptyMsg").hidden = list.length > 0;
+    $("#emptyMsg").hidden = total > 0;
+    const more = $("#loadMore");
+    const left = total - list.length;
+    more.hidden = left <= 0;
+    more.textContent = `Xem thêm (còn ${left} mẫu)`;
+    $("#shownCount").textContent = total ? `Đang hiện ${list.length} / ${total} mẫu` : "";
   }
 
   /* ---------- Modal sản phẩm ---------- */
@@ -316,11 +343,13 @@
       const b = e.target.closest(".filter");
       if (!b) return;
       state.cat = b.dataset.cat;
+      state.limit = PAGE;
       renderFilters();
       renderProducts();
     });
-    $("#search").addEventListener("input", (e) => { state.q = e.target.value; renderProducts(); });
-    $("#sort").addEventListener("change", (e) => { state.sort = e.target.value; renderProducts(); });
+    $("#search").addEventListener("input", (e) => { state.q = e.target.value; state.limit = PAGE; renderProducts(); });
+    $("#sort").addEventListener("change", (e) => { state.sort = e.target.value; state.limit = PAGE; renderProducts(); });
+    $("#loadMore").addEventListener("click", () => { state.limit += PAGE; renderProducts(); });
 
     $("#productGrid").addEventListener("click", (e) => {
       const c = e.target.closest(".card");

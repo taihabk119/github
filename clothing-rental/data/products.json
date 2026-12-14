@@ -16,7 +16,8 @@
       "tag": "Bán chạy",
       "image": "",
       "desc": "Ren Pháp đính pha lê thủ công, dáng đuôi cá tôn đường cong. Phù hợp lễ cưới, chụp pre-wedding.",
-      "available": true
+      "available": true,
+      "date": "2026-12-14T05:00:00.000Z"
     },
     {
       "name": "Váy cưới công chúa xòe",
@@ -35,7 +36,8 @@
       "tag": "",
       "image": "",
       "desc": "Chân váy xòe nhiều tầng voan, cúp ngực ôm. Kèm voan cài tóc.",
-      "available": true
+      "available": true,
+      "date": "2026-12-14T04:59:00.000Z"
     },
     {
       "name": "Áo dài cưới đỏ thêu phượng",
@@ -53,7 +55,8 @@
       "tag": "Mới",
       "image": "",
       "desc": "Gấm đỏ thêu phượng vàng, kèm khăn đóng. Dùng cho lễ ăn hỏi, vu quy.",
-      "available": true
+      "available": true,
+      "date": "2026-12-14T04:58:00.000Z"
     },
     {
       "name": "Áo dài lụa trơn pastel",
@@ -74,7 +77,8 @@
       "tag": "",
       "image": "",
       "desc": "Lụa mềm, nhẹ, lên ảnh trong trẻo. Hợp chụp Tết, kỷ yếu, sự kiện.",
-      "available": true
+      "available": true,
+      "date": "2026-12-14T04:57:00.000Z"
     },
     {
       "name": "Đầm dạ hội đính sequin",
@@ -93,7 +97,8 @@
       "tag": "Hot",
       "image": "",
       "desc": "Sequin lấp lánh dưới đèn, xẻ tà nhẹ. Dành cho gala, tiệc cuối năm.",
-      "available": true
+      "available": true,
+      "date": "2026-12-14T04:56:00.000Z"
     },
     {
       "name": "Đầm satin trễ vai",
@@ -113,7 +118,8 @@
       "tag": "",
       "image": "",
       "desc": "Satin bóng mềm, trễ vai thanh lịch. Đi tiệc cưới, sinh nhật.",
-      "available": true
+      "available": true,
+      "date": "2026-12-14T04:55:00.000Z"
     },
     {
       "name": "Vest nam slim-fit 3 món",
@@ -134,7 +140,8 @@
       "tag": "Bán chạy",
       "image": "",
       "desc": "Áo vest, gile, quần âu. Kèm cà vạt hoặc nơ tùy chọn.",
-      "available": true
+      "available": true,
+      "date": "2026-12-14T04:54:00.000Z"
     },
     {
       "name": "Vest chú rể trắng",
@@ -152,7 +159,8 @@
       "tag": "",
       "image": "",
       "desc": "Vest trắng ve bóng, phối cùng váy cưới. Kèm nơ và cài áo.",
-      "available": true
+      "available": true,
+      "date": "2026-12-14T04:53:00.000Z"
     },
     {
       "name": "Áo cử nhân + mũ tốt nghiệp",
@@ -172,7 +180,8 @@
       "tag": "",
       "image": "",
       "desc": "Bộ đầy đủ áo, mũ, dây tua. Giảm giá khi thuê theo lớp.",
-      "available": true
+      "available": true,
+      "date": "2026-12-14T04:52:00.000Z"
     },
     {
       "name": "Đồng phục kỷ yếu nữ sinh",
@@ -190,7 +199,8 @@
       "tag": "",
       "image": "",
       "desc": "Áo sơ mi, chân váy xếp ly, nơ. Đặt số lượng lớn có ưu đãi.",
-      "available": true
+      "available": true,
+      "date": "2026-12-14T04:51:00.000Z"
     },
     {
       "name": "Nhật Bình cung đình Huế",
@@ -207,7 +217,8 @@
       "tag": "Mới",
       "image": "",
       "desc": "Phục dựng trang phục cung đình, kèm mấn. Chụp ảnh cổ phục, lễ hội.",
-      "available": true
+      "available": true,
+      "date": "2026-12-14T04:50:00.000Z"
     },
     {
       "name": "Hanbok truyền thống",
@@ -225,7 +236,8 @@
       "tag": "",
       "image": "",
       "desc": "Hanbok voan xòe, phù hợp chụp ảnh concept, du lịch.",
-      "available": true
+      "available": true,
+      "date": "2026-12-14T04:49:00.000Z"
     }
   ]
 }
